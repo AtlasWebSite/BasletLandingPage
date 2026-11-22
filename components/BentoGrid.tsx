@@ -8,8 +8,8 @@ import { trackEvent } from "@/lib/analytics";
 const bentoItems = [
   {
     title: "Flashcards",
-    subtitle: "Revise de forma ativa",
-    description: "Cartões interativos que facilitam a fixação de conceitos e a repetição espaçada.",
+    subtitle: "Revise ativamente",
+    description: "Cartões interativos que facilitam a fixação com repetição espaçada.",
     icon: Layers,
     colSpan: "md:col-span-2",
     accentColor: "text-blue-600",
@@ -18,7 +18,7 @@ const bentoItems = [
   },
   {
     title: "Mapas Mentais",
-    subtitle: "Veja como as ideias se conectam",
+    subtitle: "Conexões visuais",
     description: "Estruture temas complexos visualmente com nós e relacionamentos claros.",
     icon: GitMerge,
     colSpan: "md:col-span-1",
@@ -27,9 +27,9 @@ const bentoItems = [
     borderColor: "border-blue-200",
   },
   {
-    title: "Testes e Quizzes",
-    subtitle: "Descubra o que realmente aprendeu",
-    description: "Simule situações reais de prova e valide o seu conhecimento.",
+    title: "Testes e Quiz",
+    subtitle: "Validação",
+    description: "Simule situações reais de prova e valide seu conhecimento.",
     icon: CheckSquare,
     colSpan: "md:col-span-1",
     accentColor: "text-accent",
@@ -37,72 +37,75 @@ const bentoItems = [
     borderColor: "border-accent/20",
   },
   {
-    title: "Acompanhamento de Progresso",
-    subtitle: "Acompanhe sua evolução",
-    description: "Métricas diárias e gráficos animados para manter o ritmo constante.",
+    title: "Acompanhamento",
+    subtitle: "Métricas",
+    description: "Estatísticas diárias e gráficos animados para manter o ritmo.",
     icon: BarChart2,
     colSpan: "md:col-span-1",
-    accentColor: "text-progress",
-    bgColor: "bg-progress/5",
-    borderColor: "border-progress/20",
-  },
-  {
-    title: "Organização Unificada",
-    subtitle: "Tudo em um só lugar",
-    description: "Agrupe seus tópicos por matérias, vestibulares, concursos ou certificações.",
-    icon: FolderKanban,
-    colSpan: "md:col-span-1",
-    accentColor: "text-text-main",
-    bgColor: "bg-slate-100/80",
-    borderColor: "border-slate-200",
+    accentColor: "text-success",
+    bgColor: "bg-success/5",
+    borderColor: "border-success/20",
   },
 ];
 
 export default function BentoGrid() {
   return (
-    <section id="recursos" className="py-20 md:py-28 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div className="text-center max-w-3xl mx-auto mb-16">
-        <h2 className="mb-3 text-3xl font-extrabold tracking-tight text-text-main sm:text-4xl">
-          Tudo o que você precisa para aprender mais em menos tempo
-        </h2>
-        <p className="text-base sm:text-lg text-text-muted">
-          Cada recurso foi projetado para se conectar aos outros, criando uma rotina fluida e eficiente.
-        </p>
-      </div>
+    <section id="recursos" className="py-20 sm:py-28 bg-surface border-y border-grid-border">
+      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div className="text-center mb-16 max-w-3xl mx-auto">
+          <h2 className="title-2 mb-4 font-bold text-text-primary">
+            Tudo que você precisa para aprender
+          </h2>
+          <p className="text-lg text-text-secondary">
+            Cada recurso conectado para criar uma rotina de estudo fluida.
+          </p>
+        </div>
 
-      <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-        {bentoItems.map((item, index) => {
-          const Icon = item.icon;
-          return (
-            <motion.div
-              key={index}
-              initial={{ opacity: 0, y: 15 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, margin: "-50px" }}
-              transition={{ duration: 0.4, delay: index * 0.08 }}
-              className={`glass-card group flex flex-col justify-between p-6 sm:p-8 ${item.colSpan}`}
-            >
-              <div>
-                <div className={`w-12 h-12 rounded-2xl ${item.bgColor} border ${item.borderColor} flex items-center justify-center mb-6`}>
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+          {bentoItems.map((item, index) => {
+            const Icon = item.icon;
+
+            return (
+              <motion.div
+                key={item.title}
+                initial={{ opacity: 0, y: 24 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, margin: "-60px" }}
+                transition={{
+                  duration: 0.4,
+                  delay: index * 0.1,
+                  ease: "easeOut",
+                }}
+                className={`relative rounded-2xl border ${item.borderColor} ${item.bgColor} p-6 sm:p-8 transition-colors hover:border-text-secondary/30`}
+              >
+                <div className={`w-12 h-12 mb-6 rounded-xl bg-white border ${item.borderColor} flex items-center justify-center border-opacity-80`}>
                   <Icon size={24} className={item.accentColor} />
                 </div>
-                <span className="text-sm font-bold text-text-muted block mb-1">{item.subtitle}</span>
-                <h3 className="text-2xl font-bold text-text-main mb-3">{item.title}</h3>
-                <p className="text-base text-text-muted leading-relaxed">{item.description}</p>
-              </div>
-
-              <a
-                href={APP_URL}
-                onClick={() => trackEvent("resource_cta_click", { resource: item.title })}
-                aria-label={`Explorar ${item.title} no aplicativo`}
-                className="mt-8 flex min-h-11 items-center justify-between border-t border-slate-100 pt-6 text-sm font-semibold text-blue-600 transition-transform group-hover:translate-x-1"
-              >
-                <span>Explorar recurso no App</span>
-                <ArrowRight size={16} />
-              </a>
-            </motion.div>
-          );
-        })}
+                <span className="text-sm font-medium text-text-secondary block mb-2">
+                  {item.subtitle}
+                </span>
+                <h3 className="text-2xl font-bold text-text-primary mb-3">
+                  {item.title}
+                </h3>
+                <p className="text-base text-text-secondary leading-relaxed mb-6">
+                  {item.description}
+                </p>
+                <a
+                  href={APP_URL}
+                  onClick={() => trackEvent("bento_resource_click", { resource: item.title })}
+                  className="inline-flex items-center gap-2 text-accent font-medium text-sm transition-colors hover:text-accent-dark"
+                >
+                  Explorar no App
+                  <ArrowRight
+                    size={16}
+                    strokeWidth={2}
+                    className="transition-transform group-hover:translate-x-1"
+                  />
+                </a>
+              </motion.div>
+            );
+          })}
+        </div>
       </div>
     </section>
   );

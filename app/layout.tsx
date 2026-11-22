@@ -1,15 +1,8 @@
 import type { Metadata, Viewport } from "next";
-import { Plus_Jakarta_Sans } from "next/font/google";
 import "./globals.css";
 
-const jakarta = Plus_Jakarta_Sans({
-  subsets: ["latin"],
-  variable: "--font-jakarta",
-  display: "swap",
-});
-
 export const viewport: Viewport = {
-  themeColor: "#F7F8FC",
+  themeColor: "#FAFAFA",
   width: "device-width",
   initialScale: 1,
 };
@@ -74,7 +67,7 @@ export default function RootLayout({
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
         />
       </head>
-      <body className={`${jakarta.variable} font-sans antialiased bg-background text-text-main min-h-screen overflow-x-hidden`}>
+      <body className="font-sans antialiased bg-background text-text-primary min-h-screen overflow-x-hidden selection:bg-accent selection:text-white">
         {children}
       </body>
     </html>

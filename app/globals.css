@@ -4,50 +4,100 @@
 
 @layer base {
   :root {
-    --font-jakarta: 'Plus Jakarta Sans', sans-serif;
+    /* Tipografia Apple: Sistema */
+    --font-apple: -apple-system, BlinkMacSystemFont, "SF Pro Text",
+                  "SF Pro Display", "Helvetica Neue", Helvetica, Arial, sans-serif;
+
+    /* Espaçamento baseado em múltiplos de 8 */
+    --space-1: 4px;
+    --space-2: 8px;
+    --space-3: 12px;
+    --space-4: 16px;
+    --space-5: 20px;
+    --space-6: 24px;
+    --space-8: 32px;
+    --space-10: 40px;
+    --space-12: 48px;
+    --space-16: 64px;
+    --space-20: 80px;
+    --space-24: 96px;
+    --space-28: 112px;
+    --space-32: 128px;
+
+    /* Raios de borda consistentes */
+    --radius-sm: 8px;
+    --radius-md: 12px;
+    --radius-lg: 16px;
+    --radius-xl: 20px;
+    --radius-2xl: 24px;
+    --radius-3xl: 28px;
+    --radius-full: 9999px;
+
+    /* Sombras minimalistas */
+    --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.05);
+    --shadow-md: 0 4px 12px rgba(0, 0, 0, 0.08);
+    --shadow-lg: 0 10px 40px rgba(0, 0, 0, 0.12);
+    --shadow-xl: 0 20px 60px rgba(0, 0, 0, 0.15);
+
+    /* Transições suaves */
+    --transition-fast: 150ms ease;
+    --transition-base: 200ms ease;
+    --transition-slow: 300ms ease;
   }
 
   html {
     scroll-behavior: smooth;
-    background-color: #F7F8FC;
-    color: #11172A;
+    /* Modo claro - Claríssimo com camada sutis */
+    background-color: #FAFAFA;
+    color: #0D0D0D;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
   }
 
   body {
     margin: 0;
     padding: 0;
+    font-family: var(--font-apple);
+    background-color: #FAFAFA;
+    color: #0D0D0D;
     overflow-x: hidden;
   }
 
   ::selection {
-    background-color: #586AF5;
+    background-color: #007AFF;
     color: #FFFFFF;
   }
 }
 
-.glass-header {
-  background: rgba(255, 255, 255, 0.85);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
-  border-bottom: 1px solid rgba(226, 232, 240, 0.8);
+/* Glass morphism Apple-style */
+@layer components {
+  .apple-backdrop {
+    background: rgba(255, 255, 255, 0.72);
+    backdrop-filter: blur(20px) saturate(180%);
+    -webkit-backdrop-filter: blur(20px) saturate(180%);
+  }
+
+  .apple-card {
+    background: #FFFFFF;
+    border: 1px solid rgba(0, 0, 0, 0.06);
+    box-shadow:
+      0 1px 2px rgba(0, 0, 0, 0.04),
+      0 4px 12px rgba(0, 0, 0, 0.06);
+    border-radius: var(--radius-xl);
+    transition: all var(--transition-base);
+  }
+
+  .apple-card:hover {
+    border-color: rgba(0, 0, 0, 0.10);
+    box-shadow:
+      0 2px 8px rgba(0, 0, 0, 0.08),
+      0 8px 24px rgba(0, 0, 0, 0.10);
+    transform: translateY(-1px);
+  }
 }
 
-.glass-card {
-  background: #FFFFFF;
-  border: 1px solid #E2E8F0;
-  box-shadow: 0 4px 20px 0 rgba(17, 23, 42, 0.04);
-  border-radius: 1rem;
-  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
-}
-
-.glass-card:hover {
-  border-color: #CBD5E1;
-  box-shadow: 0 12px 30px 0 rgba(88, 106, 245, 0.08);
-  transform: translateY(-2px);
-}
-
+/* Scrollbar limpa */
 .no-scrollbar {
   -ms-overflow-style: none;
   scrollbar-width: none;
@@ -57,21 +107,148 @@
   display: none;
 }
 
+/* Ícones bonitos */
 button,
 a {
   -webkit-tap-highlight-color: transparent;
 }
 
+/* Foco elegante para acessibilidade */
 :where(a, button, input, select, textarea):focus-visible {
-  outline: 3px solid rgba(37, 99, 235, 0.45);
-  outline-offset: 3px;
+  outline: 2px solid #007AFF;
+  outline-offset: 2px;
 }
 
+/* Botões primários Apple-style */
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 12px 24px;
+  font-size: 17px;
+  font-weight: 500;
+  line-height: 1.471;
+  letter-spacing: normal;
+  color: #FFFFFF;
+  background-color: #007AFF;
+  border: none;
+  border-radius: var(--radius-full);
+  box-shadow: var(--shadow-md);
+  cursor: pointer;
+  transition: all var(--transition-base);
+}
+
+.btn-primary:hover {
+  background-color: #0066CC;
+  box-shadow: var(--shadow-lg);
+  transform: translateY(-1px);
+}
+
+.btn-primary:active {
+  transform: translateY(0);
+  box-shadow: var(--shadow-sm);
+}
+
+/* Botões secundários */
+.btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 12px 24px;
+  font-size: 17px;
+  font-weight: 500;
+  line-height: 1.471;
+  letter-spacing: normal;
+  color: #0D0D0D;
+  background-color: #FFFFFF;
+  border: 1px solid #E5E5EA;
+  border-radius: var(--radius-full);
+  box-shadow: var(--shadow-sm);
+  cursor: pointer;
+  transition: all var(--transition-base);
+}
+
+.btn-secondary:hover {
+  background-color: #F2F2F7;
+  border-color: #D1D1D6;
+  box-shadow: var(--shadow-md);
+  transform: translateY(-1px);
+}
+
+/* Reduzir movimento para acessibilidade */
 @media (prefers-reduced-motion: reduce) {
-  *, ::before, ::after {
+  *,
+  ::before,
+  ::after {
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
   }
+}
+
+/* Tipografia scale */
+.title-1 {
+  font-size: 64px;
+  font-weight: 700;
+  line-height: 1.125;
+  letter-spacing: -0.02em;
+}
+
+.title-2 {
+  font-size: 48px;
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: -0.015em;
+}
+
+.title-3 {
+  font-size: 39px;
+  font-weight: 600;
+  line-height: 1.22;
+  letter-spacing: -0.01em;
+}
+
+.headline {
+  font-size: 32px;
+  font-weight: 600;
+  line-height: 1.25;
+  letter-spacing: -0.008em;
+}
+
+.subheadline {
+  font-size: 22px;
+  font-weight: 500;
+  line-height: 1.4;
+  letter-spacing: 0;
+}
+
+.body-large {
+  font-size: 19px;
+  font-weight: 400;
+  line-height: 1.471;
+  letter-spacing: 0;
+}
+
+.body {
+  font-size: 17px;
+  font-weight: 400;
+  line-height: 1.471;
+  letter-spacing: 0;
+}
+
+.body-small {
+  font-size: 15px;
+  font-weight: 400;
+  line-height: 1.471;
+  letter-spacing: 0;
+}
+
+.caption {
+  font-size: 13px;
+  font-weight: 400;
+  line-height: 1.385;
+  letter-spacing: 0.01em;
 }

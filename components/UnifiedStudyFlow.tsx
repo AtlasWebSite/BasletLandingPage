@@ -1,122 +1,56 @@
-import Image from "next/image";
-import {
-  ArrowDown,
-  ArrowRight,
-  CheckCircle2,
-  CircleX,
-} from "lucide-react";
+"use client";
+
+import { ArrowRight, Book, Layers, BarChart, FlaskConical } from "lucide-react";
 
 const beforeItems = [
-  "Pouca clareza",
-  "Dificuldade desnecessária",
-  "Conteúdo espalhado",
-  "Revisão sem direção",
+  "Estudos espalhados",
+  "Sem direção clara",
+  "Área confusa",
+  "Dificuldade",
 ];
 
 const afterItems = [
-  "Clareza nos estudos",
-  "Facilidade no aprendizado",
-  "Tudo em um só lugar",
-  "Revisão no momento certo",
+  "Tudo unificado",
+  "Progresso claro",
+  "Design limpo",
+  "Facilidade",
 ];
 
-function BeforeStudyFlow() {
+function BeforeList() {
   return (
-    <article className="flex min-h-[520px] flex-col overflow-hidden rounded-[32px] border border-rose-100 bg-gradient-to-br from-rose-50/70 via-white to-slate-50 p-6 sm:p-9">
-      <div className="flex items-center justify-between gap-4">
-        <div>
-          <span className="text-sm font-extrabold uppercase tracking-[0.16em] text-rose-500">
-            Antes
-          </span>
-          <h3 className="mt-1 text-2xl font-extrabold text-text-main sm:text-3xl">
-            Sem StudyFlow
-          </h3>
-        </div>
-        <span className="rounded-full border border-rose-100 bg-white px-4 py-2 text-sm font-bold text-rose-600">
-          Sem direção
-        </span>
-      </div>
-
-      <div className="my-8 grid flex-1 content-center gap-3 sm:grid-cols-2 sm:gap-4">
-        {beforeItems.map((item, index) => (
-          <div
-            key={item}
-            className={`flex min-h-[96px] items-center gap-3 rounded-2xl border border-rose-100 bg-white px-4 py-4 text-base font-extrabold text-slate-700 shadow-[0_14px_30px_-22px_rgba(15,23,42,0.42)] sm:text-lg ${
-              index % 2 === 0 ? "sm:-rotate-1" : "sm:translate-y-3 sm:rotate-1"
-            }`}
-          >
-            <span className="grid h-9 w-9 shrink-0 place-items-center rounded-full bg-rose-50 text-rose-500">
-              <CircleX size={19} strokeWidth={2.2} />
-            </span>
-            <span className="leading-snug">{item}</span>
+    <div className="space-y-3">
+      {beforeItems.map((item, index) => (
+        <div
+          key={index}
+          className={`flex items-center gap-3 rounded-xl border border-rose-200 bg-rose-50/50 p-4 text-base font-medium text-text-secondary transition-all ${
+            index % 2 === 0 ? "sm:-translate-y-1" : "sm:translate-y-1"
+          }`}
+        >
+          <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-rose-200">
+            <Book size={18} className="text-rose-600" strokeWidth={2} />
           </div>
-        ))}
-      </div>
-
-      <p className="border-t border-rose-100 pt-6 text-center text-xl font-extrabold text-slate-700 sm:text-2xl">
-        Mais esforço para aprender menos.
-      </p>
-    </article>
+          <span>{item}</span>
+        </div>
+      ))}
+    </div>
   );
 }
 
-function AfterStudyFlow() {
+function AfterList() {
   return (
-    <article className="flex min-h-[520px] flex-col overflow-hidden rounded-[32px] border-2 border-blue-200 bg-gradient-to-br from-blue-50 via-white to-emerald-50/60 p-6 shadow-[0_28px_80px_-42px_rgba(37,99,235,0.55)] sm:p-9">
-      <div className="flex items-center justify-between gap-4">
-        <div>
-          <span className="text-sm font-extrabold uppercase tracking-[0.16em] text-blue-600">
-            Depois
-          </span>
-          <h3 className="mt-1 text-2xl font-extrabold text-text-main sm:text-3xl">
-            Com StudyFlow
-          </h3>
-        </div>
-        <span className="rounded-full border border-blue-100 bg-white px-4 py-2 text-sm font-bold text-blue-600">
-          Com direção
-        </span>
-      </div>
-
-      <div className="flex flex-1 flex-col justify-center py-7">
-        <div className="mb-6 flex items-center justify-center gap-4">
-          <span className="flex h-16 w-16 shrink-0 items-center justify-center overflow-hidden rounded-2xl bg-white shadow-lg shadow-blue-600/20 ring-1 ring-blue-100 sm:h-20 sm:w-20">
-            <Image
-              src="/favicon.ico"
-              alt="Logo do StudyFlow"
-              width={80}
-              height={80}
-              className="h-full w-full object-contain p-1"
-            />
-          </span>
-          <div>
-            <strong className="block text-2xl font-extrabold text-text-main sm:text-3xl">
-              StudyFlow
-            </strong>
-            <span className="text-sm font-semibold text-blue-600 sm:text-base">
-              Seu estudo em um só lugar
-            </span>
+    <div className="space-y-3">
+      {afterItems.map((item, index) => (
+        <div
+          key={index}
+          className="flex items-center gap-3 rounded-xl border border-blue-200 bg-blue-50/50 p-4 text-base font-medium text-text-secondary transition-all"
+        >
+          <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-blue-200">
+            <Layers size={18} className="text-blue-600" strokeWidth={2} />
           </div>
+          <span>{item}</span>
         </div>
-
-        <div className="grid gap-3 sm:grid-cols-2 sm:gap-4">
-          {afterItems.map((item) => (
-            <div
-              key={item}
-              className="flex min-h-[96px] items-center gap-3 rounded-2xl border border-blue-100 bg-white px-4 py-4 text-base font-extrabold text-slate-800 shadow-[0_14px_30px_-22px_rgba(37,99,235,0.42)] sm:text-lg"
-            >
-              <span className="grid h-9 w-9 shrink-0 place-items-center rounded-full bg-blue-50 text-blue-600">
-                <CheckCircle2 size={19} strokeWidth={2.2} />
-              </span>
-              <span className="leading-snug">{item}</span>
-            </div>
-          ))}
-        </div>
-      </div>
-
-      <p className="border-t border-blue-100 pt-6 text-center text-xl font-extrabold text-blue-700 sm:text-2xl">
-        Menos esforço desperdiçado. Mais evolução.
-      </p>
-    </article>
+      ))}
+    </div>
   );
 }
 
@@ -124,33 +58,52 @@ export default function UnifiedStudyFlow() {
   return (
     <section
       id="comparativo"
-      aria-labelledby="before-after-heading"
-      className="border-y border-slate-200/80 bg-white py-20 md:py-28"
+      className="bg-surface py-20 sm:py-28 lg:py-32"
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <header className="mx-auto mb-12 max-w-4xl text-center sm:mb-16">
-          <span className="mb-4 inline-block text-sm font-extrabold uppercase tracking-[0.18em] text-blue-600 sm:text-base">
-            Antes × Depois
-          </span>
-          <h2
-            id="before-after-heading"
-            className="text-4xl font-extrabold leading-tight tracking-tight text-text-main sm:text-5xl lg:text-6xl"
-          >
-            De um estudo confuso para um aprendizado com direção.
+        <div className="text-center mb-16 max-w-3xl mx-auto">
+          <h2 className="title-2 mb-4 font-bold text-text-primary">
+            Antes vs Depois
           </h2>
-        </header>
+          <p className="text-lg text-text-secondary">
+            De um estudo confuso para um aprendizado com direção e clareza.
+          </p>
+        </div>
 
-        <div className="mx-auto grid max-w-7xl items-center gap-6 lg:grid-cols-[minmax(0,1fr)_72px_minmax(0,1fr)] lg:gap-5">
-          <BeforeStudyFlow />
-
-          <div className="flex items-center justify-center" aria-hidden="true">
-            <span className="flex h-14 w-14 items-center justify-center rounded-full border border-blue-200 bg-blue-50 text-blue-600 shadow-sm">
-              <ArrowDown size={25} className="lg:hidden" />
-              <ArrowRight size={25} className="hidden lg:block" />
-            </span>
+        <div className="grid gap-8 lg:gap-20 lg:grid-cols-[1fr_80px_1fr] items-center">
+          <div className="rounded-3xl bg-gradient-to-br from-rose-50 to-white p-8 border border-rose-100">
+            <div className="mb-8">
+              <span className="inline-flex items-center gap-2 rounded-full border border-rose-200 bg-rose-100 px-4 py-1.5 text-sm font-semibold text-rose-700">
+                Antes
+              </span>
+              <h3 className="mt-3 text-2xl font-bold text-text-primary">
+                Sem direção
+              </h3>
+            </div>
+            <BeforeList />
           </div>
 
-          <AfterStudyFlow />
+          <div className="flex items-center justify-center" aria-hidden="true">
+            <div className="flex h-16 w-16 items-center justify-center rounded-full bg-surface shadow-sm border border-grid-border">
+              <ArrowRight
+                size={32}
+                className="text-text-secondary"
+                strokeWidth={2}
+              />
+            </div>
+          </div>
+
+          <div className="rounded-3xl bg-gradient-to-br from-blue-50 to-indigo-50/80 p-8 border-2 border-blue-200">
+            <div className="mb-8">
+              <span className="inline-flex items-center gap-2 rounded-full border border-blue-200 bg-blue-100 px-4 py-1.5 text-sm font-semibold text-blue-700">
+                Depois
+              </span>
+              <h3 className="mt-3 text-2xl font-bold text-text-primary">
+                Com direção
+              </h3>
+            </div>
+            <AfterList />
+          </div>
         </div>
       </div>
     </section>
