@@ -1,6 +1,4 @@
-import type { Config } from "tailwindcss";
-
-const config: Config = {
+const config = {
   content: [
     "./pages/**/*.{js,ts,jsx,tsx,mdx}",
     "./components/**/*.{js,ts,jsx,tsx,mdx}",
@@ -16,8 +14,8 @@ const config: Config = {
         // Fundos - tons de cinza muito claros (claro)
         background: "#FAFAFA",
         surface: "#FFFFFF",
-        surface-light: "#F2F2F7",
-        surface-lighter: "#E5E5EA",
+        "surface-light": "#F2F2F7",
+        "surface-lighter": "#E5E5EA",
 
         // Texto - preto quase absoluto
         text: {
@@ -175,4 +173,4 @@ const config: Config = {
   plugins: [],
 };
 
-export default config;
+module.exports = config;

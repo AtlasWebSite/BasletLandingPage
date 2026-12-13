@@ -191,7 +191,7 @@ a {
 
 /* Tipografia scale */
 .title-1 {
-  font-size: 64px;
+  font-size: min(11vw, 64px);
   font-weight: 700;
   line-height: 1.125;
   letter-spacing: -0.02em;

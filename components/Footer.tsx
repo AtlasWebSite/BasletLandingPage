@@ -1,3 +1,5 @@
+"use client";
+import { trackEvent } from "@/lib/analytics";
 import Link from "next/link";
 import Image from "next/image";
 import { Globe2 } from "lucide-react";

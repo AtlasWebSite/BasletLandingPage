@@ -1,7 +1,8 @@
 "use client";
 
-import { AnimatePresence, useReducedMotion } from "framer-motion";
+import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { ArrowRight, Check, Globe2, LockKeyhole, RefreshCw, Menu, X } from "lucide-react";
+import { useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { APP_URL } from "@/data/pricingData";
@@ -18,28 +19,22 @@ const navLinks = [
 export default function Header() {
   const shouldReduceMotion = useReducedMotion();
 
-  const headerBlur = 15;
+  const [open, setOpen] = useState(false);
 
   return (
-    <motion.header
-      initial={{ y: -24, opacity: 0 }}
-      animate={{ y: 0, opacity: 1 }}
-      transition={{ duration: 0.45, ease: "easeOut" }}
-      className="fixed inset-x-0 top-0 z-50 border-b border-grid-border bg-surface/75 backdrop-blur-xl -webkit-backdrop-blur-xl"
+    <header className="fixed inset-x-0 top-0 z-50 border-b border-grid-border bg-surface/75 backdrop-blur-xl -webkit-backdrop-blur-xl"
     >
-      <div className="mx-auto max-w-7xl h-16 items-center justify-between px-4 sm:px-6 lg:px-8">
+      <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
         <Link
           href="/"
-          className="flex min-h-[32px] items-center gap-3"
+          className="flex shrink-0 items-center gap-2"
           onClick={() => trackEvent("header_logo_click")}
         >
-          <div className="relative h-8 w-8">
-            <div className="absolute inset-0 bg-accent rounded-xl transform rotate-3" />
-            <div className="relative h-full w-full flex items-center justify-center bg-surface rounded-xl shadow-sm">
-              <span className="text-accent font-bold text-sm">S</span>
-            </div>
-          </div>
-          <span className="text-lg font-semibold text-text-primary">StudyFlow</span>
+          <Image src="/favicon.ico" alt="" width={46} height={46} className="object-contain" />
+          <span className="flex items-center gap-1 text-xl font-bold tracking-tight text-text-primary">
+            StudyFlow
+            <span aria-hidden="true" className="h-2 w-2 rounded-full bg-emerald-400" />
+          </span>
         </Link>
 
         <nav className="hidden items-center gap-6 md:flex">
@@ -75,21 +70,21 @@ export default function Header() {
 
         <button
           type="button"
-          onClick={() => trackEvent("header_mobile_menu_click")}
-          aria-label="Abrir menu"
-          aria-expanded={false}
+          onClick={() => { setOpen(!open); trackEvent("header_mobile_menu_click"); }}
+          aria-label={open ? "Fechar menu" : "Abrir menu"}
+          aria-expanded={open}
           className="flex min-h-11 min-w-11 items-center justify-center rounded-2xl p-2.5 text-text-primary transition-colors hover:bg-grid-background md:hidden"
         >
-          <Menu size={22} strokeWidth={2} />
+          {open ? <X size={22} /> : <Menu size={22} />}
         </button>
       </div>
 
       <AnimatePresence>
-        <motion.div
+        {open && <motion.div onClick={() => setOpen(false)}
           initial={{ opacity: 0, height: 0 }}
           animate={{ opacity: 1, height: "auto" }}
           exit={{ opacity: 0, height: 0 }}
-          transition={{ duration: 0.25, ease: "easeInOut" }}
+          transition={{ duration: shouldReduceMotion ? 0 : 0.25, ease: "easeInOut" }}
           className="border-t border-grid-border bg-surface md:hidden"
         >
           <div className="flex flex-col gap-2 p-4">
@@ -121,8 +116,8 @@ export default function Header() {
               </a>
             </div>
           </div>
-        </motion.div>
+        </motion.div>}
       </AnimatePresence>
-    </motion.header>
+    </header>
   );
 }
